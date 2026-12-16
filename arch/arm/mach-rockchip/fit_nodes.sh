@@ -10,7 +10,11 @@ source ./${srctree}/arch/arm/mach-rockchip/fit_args.sh
 rm -f ${srctree}/*.digest ${srctree}/*.bin.gz ${srctree}/bl31_0x*.bin
 
 # Periph register
-MAX_ADDR_VAL=$((0xf0000000))
+if grep -q '^CONFIG_ROCKCHIP_RK3576=y' .config ; then
+	MAX_ADDR_VAL=$((0x10000000))
+else
+	MAX_ADDR_VAL=$((0xf0000000))
+fi
 
 # compression
 if [ "${COMPRESSION}" == "gzip" ]; then
