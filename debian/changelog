@@ -1,3 +1,12 @@
+u-boot-vicharak (1.1.16) stable; urgency=medium
+
+  * Add Rockchip RK3576 SoC support and firmware blobs.
+  * Add Vicharak RK3576 Axon Lite board, device tree, and defconfig.
+  * Enable USB 2.0 Type-C 0 UMS/gadget support and OP-TEE-safe fdtoverlay_addr_r.
+  * Add Debian packaging support for u-boot-rk3576-axon-lite.
+
+ -- Keshav Jha <keshav1499@gmail.com>  Wed, 16 Dec 2026 19:28:25 +0530
+
 u-boot-vicharak (1.1.15) stable; urgency=medium
 
   * Add Ctrl+B shortcut to enter Rockchip loader mode during autoboot.

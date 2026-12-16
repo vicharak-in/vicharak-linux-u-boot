@@ -1,0 +1,41 @@
+#!/bin/sh
+
+set -e
+
+__get_root_dev() {
+	realpath "$(findmnt --nofsroot --noheadings --output SOURCE /)"
+}
+
+__get_block_dev() {
+	echo "/dev/$(udevadm info --query=path "--name=$(__get_root_dev)" | awk -F'/' '{print $(NF-1)}')"
+}
+
+dev=$(__get_block_dev)
+
+if [ -z "$dev" ]; then
+	echo "No block device found for $1" >&2
+	exit 1
+fi
+
+uboot_part=$(parted -s "${dev}" print | awk '/uboot/ {print $1; exit}' || true)
+
+case "$1" in
+configure | upgrade)
+	dd if=/usr/lib/u-boot/rk3576-axon-lite/idbloader.img of="${dev}" seek=64
+	if [ -n "$uboot_part" ]; then
+		dd if=/usr/lib/u-boot/rk3576-axon-lite/u-boot.img of="${dev}"p"${uboot_part}"
+	else
+		dd if=/usr/lib/u-boot/rk3576-axon-lite/u-boot.img of="${dev}" seek=16384
+	fi
+	sync
+	;;
+
+abort-upgrade | abort-remove | abort-deconfigure) ;;
+
+*)
+	echo "postinst called with unknown argument \`$1'" >&2
+	exit 1
+	;;
+esac
+
+exit 0
