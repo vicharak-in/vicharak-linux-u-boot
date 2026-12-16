@@ -578,7 +578,7 @@ static int charge_animation_show(struct udevice *dev)
 	ulong delta;
 	ulong ms = 0, sec = 0;
 	int start_idx = 0, show_idx = -1, old_show_idx = IMAGE_RECALC_IDX;
-	int soc, voltage, current, key_state;
+	int soc = 0, voltage = 0, current = 0, key_state = 0;
 	int i, charging = 1, ret;
 	int boot_mode;
 	int first_poll_fg = 1;
