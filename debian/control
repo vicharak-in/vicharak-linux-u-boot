@@ -47,6 +47,14 @@ Provides: u-boot-rk3588-vaaman2
 Replaces: u-boot-rk3588-vaaman2
 Conflicts: u-boot-rk3588-vaaman2
 Description: A boot loader for the Vicharak Vaaman2 board.
+
+Package: u-boot-rk3576-axon-lite
+Architecture: arm64
+Priority: optional
+Provides: u-boot-rk3576-axon-lite
+Replaces: u-boot-rk3576-axon-lite
+Conflicts: u-boot-rk3576-axon-lite
+Description: A boot loader for the Vicharak RK3576 Axon Lite board.
  Das U-Boot is a cross-platform bootloader for embedded systems,
  used as the default boot loader by several board vendors.  It is
  intended to be easy to port and to debug, and runs on many

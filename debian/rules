@@ -21,7 +21,7 @@ ${BOARD}:
 	@mkdir -p debian/build/$@
 
 
-	@if [ "${BOARD}" = "rk3588-axon" ] || "${BOARD}" = "rk3588-axon-cm-evb1" || [ "${BOARD}" = "rk3588-vaaman2" ]; then \
+	@if [ "${BOARD}" = "rk3576-axon-lite" ] || [ "${BOARD}" = "rk3588-axon" ] || [ "${BOARD}" = "rk3588-axon-cm-evb1" ] || [ "${BOARD}" = "rk3588-vaaman2" ]; then \
 		./make.sh ${BOARD} --spl; \
 	else \
 		./make.sh ${BOARD}; \

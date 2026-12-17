@@ -437,6 +437,13 @@ config TEGRA124_MMC_DISABLE_EXT_LOOPBACK
 	  TODO(marcel.ziswiler@toradex.com): Move to device tree controlled
 	  approach once proper kernel integration made it mainline.
 
+config MMC_DW_PWREN_VALUE
+	hex "mmc dw powen value"
+	default 1 if ROCKCHIP_RK3576
+	default 0
+	help
+	  Config the value for MMC-DW drivers to power on sd card.
+
 endmenu
 
 config SYS_FSL_ERRATUM_ESDHC111
