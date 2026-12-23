@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2026 Vicharak Computers Pvt. Ltd.
+ *
+ * kodiak.dtsi leaves memory@80000000 with size 0. U-Boot then skips
+ * that node and uses the SMEM map, which includes the modem carveout.
+ * This node gives U-Boot the Axon Mini banks.
+ */
+
+/ {
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x0 0x83600000 0x0 0x00d00000>,
+		      <0x0 0x9b700000 0x0 0x20200000>,
+		      <0x0 0xc3400000 0x0 0x0d200000>,
+		      <0x0 0xd0700000 0x0 0x0f900000>,
+		      <0x0 0xe0f00000 0x0 0x9f100000>;
+	};
+};
+
