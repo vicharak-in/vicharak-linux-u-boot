@@ -490,9 +490,9 @@ static void board_mtd_blk_map_partitions(void)
 int board_init(void)
 {
 	board_debug_init();
-	/* optee select security level */
+	/* Initialize OP-TEE client */
 #ifdef CONFIG_OPTEE_CLIENT
-	trusty_select_security_level();
+	optee_client_init();
 #endif
 #ifdef DEBUG
 	soc_clk_dump();
